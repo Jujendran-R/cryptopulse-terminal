@@ -1,0 +1,106 @@
+/* --- 1. THEME DEFINITIONS --- */
+:root {
+    /* Default: DARK THEME (Force these values first) */
+    --bg-body: #0b0e14;
+    --bg-card: #161a23;
+    --bg-nav: rgba(15, 18, 26, 0.98);
+    --text-main: #f1f5f9;
+    --text-muted: #64748b;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --input-bg: #11141b;
+    --accent-blue: #3b82f6;
+    --hover-row: rgba(59, 130, 246, 0.05);
+}
+
+/* Light Mode Overrides (Triggered by JS) */
+body.light {
+    --bg-body: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-nav: rgba(255, 255, 255, 0.95);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-subtle: #e2e8f0;
+    --input-bg: #f1f5f9;
+    --hover-row: rgba(59, 130, 246, 0.03);
+}
+
+/* --- 2. GLOBAL APPLICATION --- */
+body {
+    background-color: var(--bg-body) !important;
+    color: var(--text-main) !important;
+    margin: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.logo-text { color: var(--text-main); }
+.text-muted { color: var(--text-muted); }
+
+/* --- 3. COMPONENT STYLING --- */
+
+/* Navigation */
+.nav-glass {
+    background-color: var(--bg-nav);
+    border-color: var(--border-subtle);
+    backdrop-filter: blur(12px);
+}
+
+/* Cards & Containers */
+.card-themed {
+    background-color: var(--bg-card);
+    border-color: var(--border-subtle);
+}
+
+.tab-container {
+    background-color: var(--bg-card);
+    border-color: var(--border-subtle);
+}
+
+/* Inputs */
+.input-themed {
+    background-color: var(--input-bg);
+    border-color: var(--border-subtle);
+    color: var(--text-main);
+}
+
+/* Tables */
+.thead-themed {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-color: var(--border-subtle);
+}
+
+body.light .thead-themed {
+    background-color: #f1f5f9;
+}
+
+tr {
+    border-color: var(--border-subtle) !important;
+}
+
+tr:hover {
+    background-color: var(--hover-row) !important;
+}
+
+/* --- 4. THEME TOGGLE BUTTON --- */
+#themeToggle {
+    background-color: var(--border-subtle);
+    color: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-subtle);
+}
+
+#themeToggle:hover {
+    background-color: var(--accent-blue);
+    color: white;
+}
+
+/* --- 5. UTILITIES --- */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-subtle);
+    border-radius: 10px;
+}
